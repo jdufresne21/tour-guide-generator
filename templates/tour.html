@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Personalized Tour</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="tour-card">
+            <div class="tour-header">
+                <h1 id="tourTitle">Your Personalized Tour</h1>
+                <div class="tour-meta">
+                    <span id="tourCity"></span>
+                    <span id="tourFocus"></span>
+                    <span id="tourType"></span>
+                </div>
+            </div>
+            
+            <div class="tour-content" id="tourContent">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Generating your personalized tour...</p>
+                </div>
+            </div>
+            
+            <div class="tour-actions">
+                <button class="btn-secondary" onclick="window.location.href='/'">Plan Another Tour</button>
+                <button class="btn-primary" onclick="printTour()">Print Tour</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/tour.js') }}"></script>
+</body>
+</html>

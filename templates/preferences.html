@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Preferences - {{ city }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="preferences-card">
+            <h1>🎯 Let's Personalize Your {{ city }} Experience</h1>
+            <p class="subtitle">Tell us what you're most interested in, and we'll create the perfect tour for you!</p>
+            
+            <form id="preferencesForm" class="preferences-form">
+                <input type="hidden" id="city" value="{{ city }}">
+                
+                <div class="form-section">
+                    <h3>What interests you most?</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="food">
+                            <span class="checkmark">🍽️ Food & Dining</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="history">
+                            <span class="checkmark">🏛️ History & Culture</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="nature">
+                            <span class="checkmark">🌿 Nature & Parks</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="nightlife">
+                            <span class="checkmark">🌃 Nightlife & Entertainment</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="shopping">
+                            <span class="checkmark">🛍️ Shopping & Markets</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="art">
+                            <span class="checkmark">🎨 Art & Museums</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="relaxation">
+                            <span class="checkmark">🧘 Relaxing Spots</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="focus_areas" value="adventure">
+                            <span class="checkmark">🏃 Adventure & Activities</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-section tour-duration-section">
+                    <h3>Tour Duration</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="tour_days" value="1" checked>
+                            <span class="radio-mark">1 Day</span>
+                            <small>Perfect for a quick visit or day trip</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tour_days" value="2">
+                            <span class="radio-mark">2 Days</span>
+                            <small>Great for a weekend getaway</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tour_days" value="3">
+                            <span class="radio-mark">3 Days</span>
+                            <small>Ideal for a short vacation</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tour_days" value="5">
+                            <span class="radio-mark">5 Days</span>
+                            <small>Perfect for a longer stay</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tour_days" value="7">
+                            <span class="radio-mark">7 Days</span>
+                            <small>Full week of exploration</small>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-section budget-section">
+                    <h3>Budget Range</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="budget" checked>
+                            <span class="radio-mark">💰 Budget</span>
+                            <small>Under $50/day - Free attractions, street food, public transport</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="moderate">
+                            <span class="radio-mark">💳 Moderate</span>
+                            <small>$50-150/day - Mix of free and paid attractions, casual dining</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="comfortable">
+                            <span class="radio-mark">💎 Comfortable</span>
+                            <small>$150-300/day - Premium attractions, nice restaurants, tours</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="luxury">
+                            <span class="radio-mark">👑 Luxury</span>
+                            <small>$300+/day - High-end experiences, fine dining, private tours</small>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-section familiarity-section">
+                    <h3>City Familiarity</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="familiarity" value="first_time" checked>
+                            <span class="radio-mark">🆕 First Time</span>
+                            <small>Never been here - show me the must-see highlights</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="familiarity" value="visited_before">
+                            <span class="radio-mark">🔄 Been Before</span>
+                            <small>Visited once or twice - show me hidden gems and local spots</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="familiarity" value="frequent_visitor">
+                            <span class="radio-mark">🏃 Frequent Visitor</span>
+                            <small>Visit regularly - show me off-the-beaten-path experiences</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="familiarity" value="local">
+                            <span class="radio-mark">🏠 Local</span>
+                            <small>I live here - show me new discoveries and unique experiences</small>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-section tour-style-section">
+                    <h3>Tour Style</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="tour_style" value="guided" checked>
+                            <span class="radio-mark">👨‍🏫 Guided Tour</span>
+                            <small>I'd like recommendations for guided tours and experiences</small>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tour_style" value="self_guided">
+                            <span class="radio-mark">🗺️ Self-Guided</span>
+                            <small>I prefer to explore on my own with detailed directions</small>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary" id="generateBtn">
+                    <span class="btn-text">Generate My Tour</span>
+                    <span class="loading" style="display: none;">Creating your tour...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/preferences.js') }}"></script>
+</body>
+</html>

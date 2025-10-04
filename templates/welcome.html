@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Tour Guide Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-card">
+            <h1>🌍 Welcome to Your Personal Tour Guide!</h1>
+            <p class="welcome-text">Let's create the perfect travel experience just for you. Tell us where you're going, and we'll craft a personalized itinerary that matches your interests and travel style.</p>
+            
+            <form id="cityForm" class="city-form">
+                <div class="form-group">
+                    <label for="city">Where would you like to explore?</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your destination city..." required>
+                </div>
+                <button type="submit" class="btn-primary">Start Planning My Tour</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/welcome.js') }}"></script>
+</body>
+</html>
